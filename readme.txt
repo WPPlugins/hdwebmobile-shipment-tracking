@@ -3,9 +3,9 @@ Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
 Tags: woocommerce, shipment tracking, order tracking, shipping, carrier
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,15 +16,15 @@ Add a carrier and tracking number to any order and show it to the customer -- no
 
 HDWebmobile Shipment Tracking adds a simple "Shipment Tracking" section to the WooCommerce order edit screen. Pick a carrier, enter the tracking number, and the customer sees it on their order page (both the classic My Account view and the thank-you page) and receives a "Your order has shipped" email with a direct link to track their package.
 
-Two real 2026 vulnerabilities were researched in this exact plugin category: a stored XSS in a competing "Shipment Tracker" plugin caused by unescaped tracking-number/carrier input, and a SQL injection in a competing plugin's CSV bulk-import feature. This plugin closes both by construction -- every tracking field is strictly allowlist-sanitized on save and escaped on every output, and there is no bulk-import feature at all in this version.
+Security is built in: every tracking field is strictly allowlist-sanitized on save and escaped on every output, and there is no bulk-import feature at all in this version.
 
 = Key Features =
 * Add a carrier and tracking number directly on the order edit screen -- no separate settings page needed
 * Predefined carrier list with automatic tracking-link generation: USPS, UPS, FedEx, DHL, GHN, GHTK, Vietnam Post, plus a custom-URL option for any other carrier
 * Automatic "Your order has shipped" email the moment a tracking number is first added, with a manual resend option any time after
 * Tracking shown on the customer's My Account order page and the order-received/thank-you page
-* Strict allowlist sanitization on every field, escaped on every output -- closes the exact stored-XSS class found in a competing plugin
-* Zero bulk-import surface -- closes the exact SQL-injection class found in a competing plugin's CSV import feature
+* Strict allowlist sanitization on every field, escaped on every output
+* No bulk-import feature, so there is no CSV-parsing attack surface
 
 = Limitations (please read before installing) =
 * One tracking number per order -- no multi-package/partial-shipment support in this version
@@ -34,6 +34,9 @@ Two real 2026 vulnerabilities were researched in this exact plugin category: a s
 
 = Enjoying this plugin? =
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-shipment-tracking/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-shipment-tracking/) first so it can be fixed.
+
+= Need help with your store? =
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
 
 == Installation ==
 
@@ -62,6 +65,9 @@ If you need to resend the shipped email (e.g. the customer says they never got i
 3. The Shipping section on the customer's My Account order page.
 
 == Changelog ==
+
+= 1.0.1 =
+* The WooCommerce > HDWebmobile Overview page now has a short introduction to Store Guardian, a separate paid plugin that test-buys from your checkout every hour. It is hidden once Store Guardian is active. No changes to this plugin's own features.
 
 = 1.0.0 =
 * Initial release: carrier + tracking number on the order edit screen, automatic shipped-notification email, customer-facing tracking display, strict input sanitization and output escaping, no bulk-import surface.
